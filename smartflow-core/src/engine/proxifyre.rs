@@ -176,7 +176,11 @@ impl ProxifyreBackend {
                 return Ok(());
             }
 
-            let proxifyre_dir = self.resolve_proxifyre_dir()?;
+            let proxifyre_dir = if super::is_mock_data_plane() {
+                PathBuf::from("mock-proxifyre")
+            } else {
+                self.resolve_proxifyre_dir()?
+            };
             self.write_proxifyre_config(&proxifyre_dir, &proxy_config)?;
             if let Err(error) = self.restart_child(&proxifyre_dir) {
                 self.cleanup_runtime_config();
