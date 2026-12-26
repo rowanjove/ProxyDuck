@@ -30,10 +30,8 @@ impl ConfigValidator {
                     errors.push(format!("JSONC 语法错误: {e}"));
                 }
             }
-            ConfigFormat::Pac => {
-                if !content.contains("function FindProxyForURL") {
-                    warnings.push("PAC 脚本中未检测到标准的 FindProxyForURL 函数签名".to_string());
-                }
+            ConfigFormat::Pac if !content.contains("function FindProxyForURL") => {
+                warnings.push("PAC 脚本中未检测到标准的 FindProxyForURL 函数签名".to_string());
             }
             _ => {}
         }

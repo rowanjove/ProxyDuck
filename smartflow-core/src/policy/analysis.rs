@@ -359,12 +359,7 @@ fn is_shadowing(a: &Rule, b: &Rule) -> bool {
     let name_subsumed = !b_names.is_empty() && b_names.is_subset(&a_names);
     let path_subsumed = !b_paths.is_empty() && b_paths.is_subset(&a_paths);
 
-    if (name_subsumed || path_subsumed) && b.matcher.wildcard.is_none() && b.matcher.pids.is_empty()
-    {
-        return true;
-    }
-
-    false
+    (name_subsumed || path_subsumed) && b.matcher.wildcard.is_none() && b.matcher.pids.is_empty()
 }
 
 fn has_matcher_overlap(a: &Rule, b: &Rule) -> bool {

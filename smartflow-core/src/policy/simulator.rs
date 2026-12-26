@@ -103,7 +103,7 @@ pub fn simulate_policy(
 ) -> PolicySimulationResponse {
     let mut sorted_rules = rules.to_vec();
     // Sort rules by priority descending, then by original index
-    sorted_rules.sort_by(|a, b| b.priority.cmp(&a.priority));
+    sorted_rules.sort_by_key(|a| std::cmp::Reverse(a.priority));
 
     let mut evaluations = Vec::new();
     let mut selected: Option<RuleSimulationEvaluation> = None;

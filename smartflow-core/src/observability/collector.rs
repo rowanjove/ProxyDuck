@@ -187,7 +187,7 @@ impl ConnectionCollector {
             })
             .collect::<Vec<_>>();
 
-        top_processes.sort_by(|a, b| b.total_connections.cmp(&a.total_connections));
+        top_processes.sort_by_key(|a| std::cmp::Reverse(a.total_connections));
         top_processes.truncate(10);
 
         TrafficSummary {
