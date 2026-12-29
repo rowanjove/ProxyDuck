@@ -6,7 +6,7 @@ ProxyDuck transparently routes TCP and UDP traffic from selected Windows applica
 
 You must provide a local SOCKS5 endpoint from Clash, sing-box, V2Ray, or another proxy client. **ProxyDuck does not provide proxy servers or replace your proxy service.**
 
-[Download v1.1.0](https://github.com/rowanjove/ProxyDuck/releases/tag/v1.1.0) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/rowanjove/ProxyDuck/issues)
+[Downloads](https://github.com/rowanjove/ProxyDuck/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/rowanjove/ProxyDuck/issues)
 
 ## Interface Overview
 
@@ -39,9 +39,9 @@ Match applications by process name, full path, PID (with creation-time verificat
 
 Requires Windows 10/11 x64, WebView2 Runtime, and an active local SOCKS5 proxy. Driver installation and service registration require administrator privileges.
 
-1. Download from [Releases](https://github.com/rowanjove/ProxyDuck/releases):
-   - `ProxyDuck-1.1.0-setup.exe`: Installer that automatically registers the Windows Service and WinpkFilter driver; desktop app runs with standard user rights.
-   - `ProxyDuck-1.1.0-portable.zip`: Portable package; run `drivers\Install-WinpkFilter.cmd` once before first use.
+1. Check [Releases](https://github.com/rowanjove/ProxyDuck/releases) for available downloads. Version 1.1.0 is portable only. Planned 1.1.1 packages are listed below.
+   - `ProxyDuck-1.1.1-setup.exe`: Installer that automatically registers the Windows Service and WinpkFilter driver; desktop app runs with standard user rights.
+   - `ProxyDuck-1.1.1-portable.zip`: Portable package; run `drivers\Install-WinpkFilter.cmd` once before first use.
 2. Start your proxy application and confirm its SOCKS5 port (e.g. `127.0.0.1:7897`).
 3. Add the endpoint in Proxies and test connectivity.
 4. Add rules in Rules for your target applications.

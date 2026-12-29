@@ -39,4 +39,33 @@ jobs:
       - name: UI syntax
         run: npm run check:ui
       - name: Release compile smoke test
-        run: cargo build --release --workspace
+        run: cargo build --release --workspace --locked
+      - name: Build and smoke-test Windows candidate
+        shell: pwsh
+        run: |
+          .\scripts\check-versions.ps1
+          .\scripts\build-release.ps1
+          .\scripts\smoke-release.ps1
+      - name: Check installer and portable packaging without publishing
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path -LiteralPath $iscc)) { choco install innosetup --no-progress -y }
+          & $iscc "/DAppVersion=$version" .\installer\ProxyDuck.iss
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
+          $installer = "ProxyDuck-$version-setup.exe"
+          $build = Get-Content .\release\ProxyDuck\.release-build.json -Raw | ConvertFrom-Json
+          [ordered]@{ schemaVersion = 1; version = $version; buildId = $build.buildId; installer = $installer; generatedAt = [DateTime]::UtcNow.ToString('o') } |
+            ConvertTo-Json | Set-Content ".\release\installer\$installer.build.json" -Encoding UTF8
+          .\scripts\package-release.ps1 -RequireInstaller -RequireCleanSource
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-windows-candidate
+          if-no-files-found: error
+          path: |
+            release/*-portable.zip
+            release/installer/*.exe
+            release/release-manifest.json
+            release/SHA256SUMS.txt

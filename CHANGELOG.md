@@ -2,6 +2,20 @@
 
 ProxyDuck starts a new product version line at **1.0.0**. Earlier ProxyDock and SmartFlow builds are treated as legacy products and are supported only through compatibility migration.
 
+## 1.1.1 - 2026-12-29
+
+### 中文
+
+- 修复 Dependabot 报告的 `zip`、`rustls` 依赖漏洞：升级 `zip` 至 9.0.5、`rustls` 至 0.23.46，并保留诊断 ZIP 的 Deflate 兼容行为。
+- 发布流程补齐 Windows Inno Setup 安装器、便携 ZIP、release manifest 与 SHA-256 校验清单，安装器和便携包使用同一构建版本证明。
+- 版本统一更新为 1.1.1。
+
+### English
+
+- Remediated the Dependabot-reported `zip` and `rustls` vulnerabilities by upgrading `zip` to 9.0.5 and `rustls` to 0.23.46 while preserving Deflate diagnostics ZIP compatibility.
+- Completed the Windows Inno Setup installer path and release packaging for the installer, portable ZIP, release manifest, and SHA-256 checksums from one versioned build proof.
+- Bumped the product version consistently to 1.1.1.
+
 ## 1.1.0 - 2026-09-14
 
 ### 中文

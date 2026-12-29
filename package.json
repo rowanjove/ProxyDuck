@@ -1,6 +1,6 @@
 {
   "name": "proxyduck",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Fast per-application proxy routing for Windows.",
   "scripts": {
     "icon:build": "powershell -ExecutionPolicy Bypass -File .\\scripts\\generate-icon.ps1",

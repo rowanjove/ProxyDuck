@@ -232,7 +232,7 @@ export async function setAutostartConfig(enabled, silent = true) {
 }
 
 export async function checkForAppUpdates(customEndpoint = null) {
-  if (!window.__TAURI__) return { hasUpdate: false, currentVersion: "1.1.0", latestVersion: "1.1.0" };
+  if (!window.__TAURI__) return { hasUpdate: false, currentVersion: "1.1.1", latestVersion: "1.1.1" };
   return invokeTauri("check_update", { customEndpoint });
 }
 

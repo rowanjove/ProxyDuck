@@ -8,7 +8,7 @@
 
   <br />
 
-  [![Version](https://img.shields.io/badge/version-1.1.0-23b7a8?style=flat-square)](https://github.com/rowanjove/ProxyDuck/releases)
+  [![Version](https://img.shields.io/badge/version-1.1.1-23b7a8?style=flat-square)](https://github.com/rowanjove/ProxyDuck/releases)
   [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-1674b1?style=flat-square&logo=windows)](#系统要求)
   [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
   [![CI](https://img.shields.io/github/actions/workflow/status/rowanjove/ProxyDuck/ci.yml?branch=main&style=flat-square&label=checks)](https://github.com/rowanjove/ProxyDuck/actions)
@@ -56,12 +56,12 @@
 
 ### 1. 下载安装
 
-前往 [Releases](https://github.com/rowanjove/ProxyDuck/releases) 下载：
+前往 [Releases](https://github.com/rowanjove/ProxyDuck/releases) 查看实际附件。v1.1.0 仅提供便携包，v1.1.1 的目标产物如下。
 
-- `ProxyDuck-1.1.0-setup.exe`：安装版（推荐），安装时自动注册 Windows 服务与 WinpkFilter 驱动；日常桌面端以普通用户权限运行。
-- `ProxyDuck-1.1.0-portable.zip`：便携版，解压即用；首次运行前需执行 `drivers\Install-WinpkFilter.cmd` 安装驱动。
+- `ProxyDuck-1.1.1-setup.exe`：安装版（推荐），安装时自动注册 Windows 服务与 WinpkFilter 驱动；日常桌面端以普通用户权限运行。
+- `ProxyDuck-1.1.1-portable.zip`：便携版，解压即用；首次运行前需执行 `drivers\Install-WinpkFilter.cmd` 安装驱动。
 
-> ProxyDuck 二进制包自带经过 SHA-256 校验的官方 ProxiFyre 与 WinpkFilter 驱动资产。未签名证书环境下，Windows SmartScreen 可能会弹出未知发布者提示，点击“仍要运行”即可。
+> ProxyDuck 二进制包自带经过 SHA-256 校验的官方 ProxiFyre 与 WinpkFilter 驱动资产。请核对发布页 SHA-256 和数字签名，无法确认来源时请勿安装。
 
 ### 2. 准备本地代理
 

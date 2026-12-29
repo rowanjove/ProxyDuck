@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "1.1.0"
+  #define AppVersion "1.1.1"
 #endif
 #define WinpkFilterMsi "Windows.Packet.Filter.3.6.2.1.x64.msi"
 #define WinpkFilterVersion "3.6.2.1"

@@ -14,7 +14,7 @@ const types = {
 };
 
 const config = {
-  version: "1.1.0",
+  version: "1.1.1",
   schemaVersion: 5,
   engineMode: "proxifyre",
   runtime: {
@@ -63,7 +63,7 @@ const config = {
 };
 
 const snapshot = {
-  health: { status: "ok", version: "1.1.0", engineMode: "proxifyre" },
+  health: { status: "ok", version: "1.1.1", engineMode: "proxifyre" },
   stats: {
     engineMode: "proxifyre", startedAt: "2026-09-14T08:00:00Z", lastReloadAt: "2026-09-14T09:15:00Z",
     ruleHits: { "rule-browser": 268, "rule-ai": 142 },
