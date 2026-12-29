@@ -24,6 +24,18 @@ jobs:
           components: rustfmt, clippy
       - name: Install JavaScript dependencies
         run: npm ci
+      - name: Verify target-specific dependency assumptions
+        shell: pwsh
+        run: |
+          $tree = cargo tree --locked --target x86_64-pc-windows-msvc --prefix none
+          if ($LASTEXITCODE -ne 0) { throw "Dependency tree unavailable" }
+          if ($tree -match '^glib v0\.(15|16|17|18|19)\.') { throw "Reassess GHSA-wrw7-89jp-8q8g" }
+          if ($tree -match '^rand v0\.7\.3($| )') {
+            $parents = cargo tree --locked --target x86_64-pc-windows-msvc -i rand@0.7.3 --prefix none --depth 1
+            if ($LASTEXITCODE -ne 0 -or ($parents -match '^(?!rand v0\.7\.3$|phf_generator v0\.8\.0$)')) {
+              throw "Reassess GHSA-cq8v-f236-94qc"
+            }
+          }
       - name: Rust formatting
         run: cargo fmt --all -- --check
       - name: Rust lint

@@ -3875,7 +3875,14 @@ mod tests {
         assert_eq!(&bytes[..2], b"PK");
         let mut archive = zip::ZipArchive::new(Cursor::new(bytes)).unwrap();
         let mut names = (0..archive.len())
-            .map(|index| archive.by_index(index).unwrap().name().to_string())
+            .map(|index| {
+                archive
+                    .by_index(index)
+                    .unwrap()
+                    .name()
+                    .unwrap()
+                    .into_owned()
+            })
             .collect::<Vec<_>>();
         names.sort();
         assert!(names.contains(&"manifest.json".to_string()));
